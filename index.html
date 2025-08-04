@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoWallet - 数字货币钱包完整展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1A1A1A',
+                        secondary: '#2D2D2D',
+                        accent: '#00D4AA',
+                        success: '#00C896',
+                        danger: '#FF4747',
+                        warning: '#FFB800',
+                        bitcoin: '#F7931A',
+                        ethereum: '#627EEA',
+                        dark: '#0F0F0F'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 font-sans text-white">
+    <!-- 标题栏 -->
+    <div class="bg-primary shadow-lg border-b border-gray-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 text-center">
+            <h1 class="text-3xl font-bold text-white mb-2">CryptoWallet - 数字货币钱包</h1>
+            <p class="text-gray-400">完整页面功能展示</p>
+        </div>
+    </div>
+
+    <!-- 主容器 - 网格布局展示所有页面 -->
+    <div class="max-w-7xl mx-auto p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+        
+            <!-- 1. 欢迎/登录页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-accent to-green-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        1. 欢迎/登录页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 bg-gradient-to-br from-primary via-secondary to-dark">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-accent rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fab fa-bitcoin text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">CryptoWallet</h3>
+                        <p class="text-gray-300 mb-6">安全的数字货币钱包</p>
+                        
+                        <div class="space-y-3">
+                            <button class="w-full bg-accent text-white py-3 rounded-xl font-semibold flex items-center justify-center">
+                                <i class="fas fa-wallet mr-2"></i>
+                                连接钱包
+                            </button>
+                            <button class="w-full bg-gray-700 text-white py-3 rounded-xl font-semibold flex items-center justify-center">
+                                <i class="fas fa-plus mr-2"></i>
+                                创建新钱包
+                            </button>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <p class="text-gray-400 text-xs mb-3">支持的区块链</p>
+                            <div class="flex justify-center space-x-3">
+                                <div class="w-8 h-8 bg-ethereum rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-ethereum text-white text-sm"></i>
+                                </div>
+                                <div class="w-8 h-8 bg-bitcoin rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-bitcoin text-white text-sm"></i>
+                                </div>
+                                <div class="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center">
+                                    <span class="text-white font-bold text-xs">BNB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 主页/仪表板 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-primary to-secondary p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-home mr-2"></i>
+                        2. 主页/仪表板
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- 用户信息 -->
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">W</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white">Wallet 1</h3>
+                            <p class="text-gray-400 text-sm">0x1234...5678</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 总资产 -->
+                    <div class="bg-gray-700 rounded-xl p-4 mb-4">
+                        <p class="text-gray-300 text-sm">总资产价值</p>
+                        <h4 class="text-2xl font-bold text-white">$12,580.50</h4>
+                        <span class="text-success text-sm">+$156.30 (+1.28%)</span>
+                    </div>
+
+                    <!-- 快捷操作 -->
+                    <div class="grid grid-cols-4 gap-2 mb-4">
+                        <button class="flex flex-col items-center p-2 bg-gray-700 rounded-lg">
+                            <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center mb-1">
+                                <i class="fas fa-paper-plane text-white text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-300">发送</span>
+                        </button>
+                        <button class="flex flex-col items-center p-2 bg-gray-700 rounded-lg">
+                            <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mb-1">
+                                <i class="fas fa-qrcode text-white text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-300">接收</span>
+                        </button>
+                        <button class="flex flex-col items-center p-2 bg-gray-700 rounded-lg">
+                            <div class="w-8 h-8 bg-warning rounded-full flex items-center justify-center mb-1">
+                                <i class="fas fa-exchange-alt text-white text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-300">兑换</span>
+                        </button>
+                        <button class="flex flex-col items-center p-2 bg-gray-700 rounded-lg">
+                            <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mb-1">
+                                <i class="fas fa-image text-white text-sm"></i>
+                            </div>
+                            <span class="text-xs text-gray-300">NFT</span>
+                        </button>
+                    </div>
+
+                    <!-- 代币列表 -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-bitcoin rounded-full flex items-center justify-center mr-2">
+                                    <i class="fab fa-bitcoin text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Bitcoin</p>
+                                    <p class="text-gray-400 text-xs">0.25847 BTC</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-white text-sm font-semibold">$8,420.50</p>
+                                <p class="text-success text-xs">+2.45%</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-ethereum rounded-full flex items-center justify-center mr-2">
+                                    <i class="fab fa-ethereum text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Ethereum</p>
+                                    <p class="text-gray-400 text-xs">2.1547 ETH</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-white text-sm font-semibold">$3,890.30</p>
+                                <p class="text-danger text-xs">-1.23%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 发送代币页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-accent to-green-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        3. 发送代币页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- 选择代币 -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">选择代币</label>
+                        <div class="bg-gray-700 rounded-xl p-3 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-bitcoin rounded-full flex items-center justify-center mr-2">
+                                    <i class="fab fa-bitcoin text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Bitcoin</p>
+                                    <p class="text-gray-400 text-xs">余额: 0.25847 BTC</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- 接收地址 -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">接收地址</label>
+                        <div class="relative">
+                            <input type="text" placeholder="输入钱包地址或ENS域名" 
+                                   class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm">
+                            <button class="absolute right-2 top-2 text-accent">
+                                <i class="fas fa-qrcode text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 发送数量 -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">发送数量</label>
+                        <div class="bg-gray-700 rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-1">
+                                <input type="number" placeholder="0.0" 
+                                       class="bg-transparent text-white text-lg font-semibold outline-none flex-1">
+                                <span class="text-gray-400 text-sm">BTC</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400">≈ $0.00</span>
+                                <button class="text-accent">最大</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 网络费用 -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm text-gray-300">网络费用</span>
+                            <button class="text-accent text-sm">自定义</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button class="p-2 bg-gray-700 rounded-lg text-center text-xs">
+                                <p class="text-gray-300">慢速</p>
+                                <p class="text-white">$0.50</p>
+                            </button>
+                            <button class="p-2 bg-accent bg-opacity-20 rounded-lg text-center border border-accent text-xs">
+                                <p class="text-accent">标准</p>
+                                <p class="text-white">$1.20</p>
+                            </button>
+                            <button class="p-2 bg-gray-700 rounded-lg text-center text-xs">
+                                <p class="text-gray-300">快速</p>
+                                <p class="text-white">$2.80</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 发送按钮 -->
+                    <button class="w-full bg-accent text-white py-3 rounded-xl font-semibold">
+                        确认发送
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. 接收代币页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-success to-green-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-qrcode mr-2"></i>
+                        4. 接收代币页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto text-center">
+                    <!-- 选择网络 -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">选择网络</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="p-2 bg-accent bg-opacity-20 rounded-xl text-center border border-accent">
+                                <div class="w-6 h-6 bg-ethereum rounded-full mx-auto mb-1 flex items-center justify-center">
+                                    <i class="fab fa-ethereum text-white text-xs"></i>
+                                </div>
+                                <p class="text-xs text-accent">Ethereum</p>
+                            </button>
+                            <button class="p-2 bg-gray-700 rounded-xl text-center">
+                                <div class="w-6 h-6 bg-yellow-500 rounded-full mx-auto mb-1 flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">BSC</span>
+                                </div>
+                                <p class="text-xs text-gray-300">BSC</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 接收二维码 -->
+                    <div class="bg-white p-6 rounded-xl mb-4">
+                        <div class="w-32 h-32 bg-gray-100 rounded-xl mx-auto mb-2 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-qrcode text-4xl text-gray-400 mb-1"></i>
+                                <p class="text-xs text-gray-500">接收地址</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 钱包地址 -->
+                    <div class="bg-gray-700 rounded-xl p-3 mb-4">
+                        <p class="text-xs text-gray-400 mb-1">您的钱包地址</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-white font-mono text-xs">0x1234...5678abcd</p>
+                            <button class="text-accent ml-2">
+                                <i class="fas fa-copy text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="flex items-center justify-center py-2 px-3 bg-gray-700 rounded-xl text-white text-sm">
+                            <i class="fas fa-share-alt mr-1 text-xs"></i>
+                            分享
+                        </button>
+                        <button class="flex items-center justify-center py-2 px-3 bg-gray-700 rounded-xl text-white text-sm">
+                            <i class="fas fa-download mr-1 text-xs"></i>
+                            保存
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 代币兑换页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-warning to-yellow-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-exchange-alt mr-2"></i>
+                        5. 代币兑换页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- 兑换FROM -->
+                    <div class="mb-3">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">从</label>
+                        <div class="bg-gray-700 rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-1">
+                                <input type="number" placeholder="0.0" 
+                                       class="bg-transparent text-white text-lg font-semibold outline-none flex-1">
+                                <div class="flex items-center bg-gray-600 rounded-lg px-2 py-1">
+                                    <div class="w-5 h-5 bg-ethereum rounded-full flex items-center justify-center mr-1">
+                                        <i class="fab fa-ethereum text-white text-xs"></i>
+                                    </div>
+                                    <span class="text-white text-sm mr-1">ETH</span>
+                                    <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400">≈ $0.00</span>
+                                <span class="text-gray-400">余额: 2.1547</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 兑换箭头 -->
+                    <div class="flex justify-center mb-3">
+                        <button class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-arrow-down text-white text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- 兑换TO -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">到</label>
+                        <div class="bg-gray-700 rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-1">
+                                <input type="number" placeholder="0.0" readonly
+                                       class="bg-transparent text-white text-lg font-semibold outline-none flex-1">
+                                <div class="flex items-center bg-gray-600 rounded-lg px-2 py-1">
+                                    <div class="w-5 h-5 bg-bitcoin rounded-full flex items-center justify-center mr-1">
+                                        <i class="fab fa-bitcoin text-white text-xs"></i>
+                                    </div>
+                                    <span class="text-white text-sm mr-1">BTC</span>
+                                    <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400">≈ $0.00</span>
+                                <span class="text-gray-400">余额: 0.25847</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 兑换信息 -->
+                    <div class="bg-gray-700 rounded-xl p-3 mb-4">
+                        <div class="space-y-1 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">汇率</span>
+                                <span class="text-white">1 ETH = 0.0642 BTC</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">价格影响</span>
+                                <span class="text-success">0.12%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">手续费</span>
+                                <span class="text-white">0.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 兑换按钮 -->
+                    <button class="w-full bg-warning text-white py-3 rounded-xl font-semibold">
+                        兑换代币
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6. NFT页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-purple-600 to-pink-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-image mr-2"></i>
+                        6. NFT收藏页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- NFT统计 -->
+                    <div class="bg-gray-700 rounded-xl p-3 mb-4">
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div>
+                                <p class="text-lg font-bold text-white">24</p>
+                                <p class="text-xs text-gray-400">总数量</p>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-white">8.5</p>
+                                <p class="text-xs text-gray-400">总价值(ETH)</p>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-white">6</p>
+                                <p class="text-xs text-gray-400">项目数</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 筛选标签 -->
+                    <div class="flex space-x-1 mb-4 overflow-x-auto">
+                        <button class="px-3 py-1 bg-accent rounded-full text-white text-xs whitespace-nowrap">全部</button>
+                        <button class="px-3 py-1 bg-gray-700 rounded-full text-gray-300 text-xs whitespace-nowrap">艺术品</button>
+                        <button class="px-3 py-1 bg-gray-700 rounded-full text-gray-300 text-xs whitespace-nowrap">游戏</button>
+                    </div>
+
+                    <!-- NFT网格 -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-gray-700 rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&h=80&fit=crop" 
+                                 class="w-full h-16 object-cover" alt="NFT">
+                            <div class="p-2">
+                                <p class="text-white text-xs font-medium">Cosmic Cat #1234</p>
+                                <p class="text-gray-400 text-xs">Cosmic Cats</p>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="text-xs text-accent">0.5 ETH</span>
+                                    <button class="text-xs text-gray-400">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-700 rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1634973357973-f2ed2657db3c?w=100&h=80&fit=crop" 
+                                 class="w-full h-16 object-cover" alt="NFT">
+                            <div class="p-2">
+                                <p class="text-white text-xs font-medium">Pixel Punk #5678</p>
+                                <p class="text-gray-400 text-xs">Pixel Punks</p>
+                                <div class="flex justify-between items-center mt-1">
+                                    <span class="text-xs text-accent">1.2 ETH</span>
+                                    <button class="text-xs text-gray-400">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 市场链接 -->
+                    <div class="mt-4 text-center">
+                        <p class="text-gray-400 text-xs mb-2">探索NFT市场</p>
+                        <div class="flex justify-center space-x-2">
+                            <button class="px-4 py-2 bg-gray-700 rounded-lg text-white text-xs">
+                                OpenSea
+                            </button>
+                            <button class="px-4 py-2 bg-gray-700 rounded-lg text-white text-xs">
+                                Rarible
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. 资产管理页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-coins mr-2"></i>
+                        7. 资产管理页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- 总价值 -->
+                    <div class="text-center mb-4">
+                        <h3 class="text-2xl font-bold text-white">$12,580.50</h3>
+                        <div class="flex items-center justify-center">
+                            <span class="text-success text-sm">+$156.30 (+1.28%)</span>
+                            <span class="text-gray-300 text-xs ml-2">24h</span>
+                        </div>
+                    </div>
+
+                    <!-- 筛选选项 -->
+                    <div class="flex space-x-1 mb-4 overflow-x-auto">
+                        <button class="px-3 py-1 bg-accent rounded-full text-white text-xs whitespace-nowrap">全部</button>
+                        <button class="px-3 py-1 bg-gray-700 rounded-full text-gray-300 text-xs whitespace-nowrap">代币</button>
+                        <button class="px-3 py-1 bg-gray-700 rounded-full text-gray-300 text-xs whitespace-nowrap">DeFi</button>
+                        <button class="px-3 py-1 bg-gray-700 rounded-full text-gray-300 text-xs whitespace-nowrap">NFT</button>
+                    </div>
+
+                    <!-- 资产列表 -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-bitcoin rounded-full flex items-center justify-center mr-2">
+                                    <i class="fab fa-bitcoin text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Bitcoin</p>
+                                    <p class="text-gray-400 text-xs">BTC</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-white text-sm font-semibold">0.25847</p>
+                                <p class="text-gray-400 text-xs">$8,420.50</p>
+                            </div>
+                            <div class="text-right ml-2">
+                                <p class="text-success text-xs">+2.45%</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-ethereum rounded-full flex items-center justify-center mr-2">
+                                    <i class="fab fa-ethereum text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Ethereum</p>
+                                    <p class="text-gray-400 text-xs">ETH</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-white text-sm font-semibold">2.1547</p>
+                                <p class="text-gray-400 text-xs">$3,890.30</p>
+                            </div>
+                            <div class="text-right ml-2">
+                                <p class="text-danger text-xs">-1.23%</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-white font-bold text-xs">BNB</span>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">BNB</p>
+                                    <p class="text-gray-400 text-xs">BNB</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-white text-sm font-semibold">1.456</p>
+                                <p class="text-gray-400 text-xs">$269.70</p>
+                            </div>
+                            <div class="text-right ml-2">
+                                <p class="text-success text-xs">+0.85%</p>
+                            </div>
+                        </div>
+
+                        <!-- 添加代币按钮 -->
+                        <button class="w-full flex items-center justify-center p-3 bg-gray-700 rounded-lg border-2 border-dashed border-gray-600">
+                            <i class="fas fa-plus text-gray-400 mr-2 text-sm"></i>
+                            <span class="text-gray-400 text-sm">添加代币</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. DeFi页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        8. DeFi服务页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- DeFi 总览 -->
+                    <div class="bg-gray-700 rounded-xl p-3 mb-4">
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <div>
+                                <p class="text-lg font-bold text-white">$2,450.30</p>
+                                <p class="text-xs text-gray-400">流动性挖矿</p>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-white">15.8%</p>
+                                <p class="text-xs text-gray-400">平均年化收益</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DeFi 协议 -->
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-white font-bold text-xs">UNI</span>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Uniswap V3</p>
+                                    <p class="text-gray-400 text-xs">ETH/USDC 流动性</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-success text-sm font-semibold">12.5% APY</p>
+                                <p class="text-gray-400 text-xs">$850.20</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-2">
+                                    <span class="text-white font-bold text-xs">AAVE</span>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Aave Protocol</p>
+                                    <p class="text-gray-400 text-xs">USDC 存款</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-success text-sm font-semibold">8.3% APY</p>
+                                <p class="text-gray-400 text-xs">$1,200.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 快速操作 -->
+                    <div class="grid grid-cols-2 gap-2 mb-4">
+                        <button class="flex flex-col items-center p-3 bg-gradient-to-br from-green-500 to-green-600 rounded-lg text-white">
+                            <i class="fas fa-coins text-lg mb-1"></i>
+                            <span class="text-sm font-semibold">提供流动性</span>
+                            <span class="text-xs opacity-90">赚取手续费</span>
+                        </button>
+                        <button class="flex flex-col items-center p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg text-white">
+                            <i class="fas fa-piggy-bank text-lg mb-1"></i>
+                            <span class="text-sm font-semibold">存款挖矿</span>
+                            <span class="text-xs opacity-90">获得代币奖励</span>
+                        </button>
+                    </div>
+
+                    <!-- 风险提示 -->
+                    <div class="p-3 bg-warning bg-opacity-20 rounded-lg border border-warning">
+                        <div class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-warning mr-2 mt-1 text-sm"></i>
+                            <div>
+                                <p class="text-xs text-warning font-medium mb-1">风险提示</p>
+                                <p class="text-xs text-gray-300">DeFi投资存在智能合约风险、无常损失等风险，请谨慎投资</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. 设置页面 -->
+            <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-gray-700 to-gray-600 p-4">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fas fa-cog mr-2"></i>
+                        9. 设置页面
+                    </h2>
+                </div>
+                <div class="p-6 h-96 overflow-y-auto">
+                    <!-- 安全设置 -->
+                    <div class="mb-4">
+                        <h3 class="text-sm font-semibold text-white mb-3">安全设置</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-key text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">助记词备份</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-lock text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">修改密码</span>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-fingerprint text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">生物识别</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-9 h-5 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-accent"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 网络设置 -->
+                    <div class="mb-4">
+                        <h3 class="text-sm font-semibold text-white mb-3">网络设置</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-network-wired text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">默认网络</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-gray-400 mr-2 text-sm">Ethereum</span>
+                                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-gas-pump text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">Gas费设置</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-gray-400 mr-2 text-sm">标准</span>
+                                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 通用设置 -->
+                    <div class="mb-4">
+                        <h3 class="text-sm font-semibold text-white mb-3">通用设置</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-dollar-sign text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">货币单位</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-gray-400 mr-2 text-sm">USD</span>
+                                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-language text-gray-400 mr-2 text-sm"></i>
+                                    <span class="text-white text-sm">语言</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="text-gray-400 mr-2 text-sm">中文</span>
+                                    <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 退出钱包 -->
+                    <button class="w-full bg-danger text-white py-3 rounded-xl font-semibold text-sm">
+                        退出钱包
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="bg-primary py-8 mt-12">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-gray-400">CryptoWallet - 专业数字货币钱包原型展示</p>
+            <p class="text-gray-500 text-sm mt-2">所有功能界面完整展示 | 基于 Tailwind CSS 构建</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加交互效果
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                const button = e.target.tagName === 'BUTTON' ? e.target : e.target.closest('button');
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 100);
+            }
+        });
+
+        // 复制地址功能
+        function copyAddress(address) {
+            navigator.clipboard.writeText(address || '0x1234567890abcdef1234567890abcdef12345678').then(function() {
+                // 显示复制成功提示
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-accent text-white px-4 py-2 rounded-lg z-50';
+                toast.textContent = '地址已复制';
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 2000);
+            });
+        }
+
+        // 为复制按钮添加事件监听
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyButtons = document.querySelectorAll('.fa-copy');
+            copyButtons.forEach(button => {
+                button.addEventListener('click', () => copyAddress());
+            });
+        });
+
+        // 模拟实时价格更新
+        function updatePrices() {
+            const priceElements = document.querySelectorAll('[data-price]');
+            priceElements.forEach(element => {
+                const currentPrice = parseFloat(element.textContent.replace('$', '').replace(',', ''));
+                const change = (Math.random() - 0.5) * 100;
+                const newPrice = Math.max(0, currentPrice + change).toFixed(2);
+                element.textContent = `$${parseFloat(newPrice).toLocaleString()}`;
+            });
+        }
+
+        // 每30秒更新一次价格（演示用）
+        setInterval(updatePrices, 30000);
+    </script>
+</body>
+</html>
